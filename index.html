@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAT Smart Navigation System</title>
+    <meta name="description" content="BFS-based smart campus navigation system for finding the shortest path between locations.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Dashboard -->
+        <aside class="sidebar">
+            <header class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>GAT Navigation</h1>
+                    <p>Campus Routing System</p>
+                </div>
+            </header>
+
+            <div class="scrollable-content">
+                <!-- Route Planner -->
+                <div class="panel-section">
+                    <h3 class="section-title">Route Planner</h3>
+                    <div class="form-group">
+                        <label for="sourceSelect">Starting Point</label>
+                        <div class="select-wrapper">
+                            <select id="sourceSelect">
+                                <option value="" disabled selected>Select origin...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="destSelect">Destination</label>
+                        <div class="select-wrapper">
+                            <select id="destSelect">
+                                <option value="" disabled selected>Select destination...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button id="findPathBtn" class="btn btn-primary">Find Path</button>
+                        <button id="resetBtn" class="btn btn-secondary">Clear</button>
+                    </div>
+                </div>
+
+                <!-- Traversal Controls -->
+                <div class="panel-section">
+                    <h3 class="section-title">Traversal Animation</h3>
+                    <div class="playback-controls">
+                        <button id="playBtn" class="btn-icon" disabled title="Play"><i class="fa-solid fa-play"></i></button>
+                        <button id="pauseBtn" class="btn-icon hidden" disabled title="Pause"><i class="fa-solid fa-pause"></i></button>
+                        <button id="stepBtn" class="btn-icon" disabled title="Step Forward"><i class="fa-solid fa-forward-step"></i></button>
+                    </div>
+                    <div class="traversal-status" id="statusIndicator">
+                        <span id="traversalStatus">Ready</span>
+                    </div>
+                    <div id="traversalQueue" class="queue-container"></div>
+                </div>
+
+                <!-- Route Information -->
+                <div class="panel-section">
+                    <h3 class="section-title">Route Information</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">Distance</span>
+                            <span class="stat-value" id="infoDistance">-</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Visited</span>
+                            <span class="stat-value" id="infoVisited">-</span>
+                        </div>
+                    </div>
+                    <div id="pathDisplay" class="path-display">Select points to route</div>
+                </div>
+
+                <!-- Legend & Complexity -->
+                <div class="panel-section">
+                    <h3 class="section-title">Legend</h3>
+                    <div class="legend-items">
+                        <div class="legend-item"><span class="legend-dot source"></span> Source</div>
+                        <div class="legend-item"><span class="legend-dot dest"></span> Destination</div>
+                        <div class="legend-item"><span class="legend-dot visited"></span> Visited</div>
+                        <div class="legend-item"><span class="legend-dot path"></span> Path</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complex-row"><span>Time Complexity</span> <span class="mono">O(V + E)</span></div>
+                        <div class="complex-row"><span>Space Complexity</span> <span class="mono">O(V)</span></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Map View -->
+        <main class="map-view">
+            <div class="map-container" id="mapContainer">
+                <div class="map-overlay"></div>
+                <img src="map.jpeg" alt="Campus Map" class="campus-map" id="campusMap">
+                <svg id="routeSvg" class="route-svg"></svg>
+                <div id="nodesContainer" class="nodes-container"></div>
+            </div>
+            <div class="map-controls">
+                <button id="zoomInBtn" class="map-btn" title="Zoom In"><i class="fa-solid fa-plus"></i></button>
+                <button id="zoomOutBtn" class="map-btn" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
+                <button id="resetViewBtn" class="map-btn" title="Reset View"><i class="fa-solid fa-expand"></i></button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
